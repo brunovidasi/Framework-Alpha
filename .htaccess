@@ -1,0 +1,55 @@
+ErrorDocument 403 /A_A_FRAMEWORK/error/403.php
+ErrorDocument 404 /A_A_FRAMEWORK/error/404.php
+ErrorDocument 500 /A_A_FRAMEWORK/error/500.php
+
+##Habilitar o PHP 5.X HOSTGATOR
+#AddType application/x-httpd-php53 .php
+# Use PHP 5.5
+#AddHandler application/x-httpd-php55 .php
+# Use PHP 5.4
+#AddHandler application/x-httpd-php54 .php
+
+<IfModule !mod_authz_core.c>
+AuthType none
+Satisfy Any
+</IfModule>
+
+<IfModule mod_rewrite.c>
+RewriteEngine on
+RewriteBase /A_A_FRAMEWORK/
+RewriteRule ^\.htaccess$ - [F]
+RewriteCond %{SCRIPT_FILENAME} -d [OR]
+RewriteCond %{SCRIPT_FILENAME} -f
+RewriteRule "(^|/)\." - [F]
+RewriteRule ^(.*).html$ $1.php [L]
+</IfModule>
+
+<IfModule !mod_authz_core.c>
+<FilesMatch "(^#.*#|\.(bak|config|dist|fla|in[ci]|log|psd|sh|sql|sw[op]|class.php|conf.php|inc.php|ctrl.php|view.php)|~)$">
+Order allow,deny
+Deny from all
+Satisfy All
+</FilesMatch>
+</IfModule>
+
+<IfModule mod_authz_core.c>
+<FilesMatch "(^#.*#|\.(bak|config|dist|fla|in[ci]|log|psd|sh|sql|sw[op]|class.php|conf.php|inc.php|ctrl.php|view.php)|~)$">
+Require all denied
+</FilesMatch>
+</IfModule>
+
+<IfModule mod_mime.c>
+AddType application/json json map
+AddType application/ld+json jsonld
+AddType application/javascript js
+AddType application/font-woff woff
+AddType application/vnd.ms-fontobject eot
+AddType application/x-font-ttf ttc ttf
+AddType font/opentype otf
+AddType text/cache-manifest appcache manifest
+AddDefaultCharset utf-8
+</IfModule>
+
+<IfModule mod_autoindex.c>
+Options -Indexes
+</IfModule>

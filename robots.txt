@@ -1,0 +1,8 @@
+User-agent: *
+Disallow: /appLib/
+Disallow: /controllers/
+Disallow: /core/
+Disallow: /error/
+Disallow: /models/
+Disallow: /templates/
+Disallow: /views/
